@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Endpoint | `https://scholar.thedreamlabinnovations.com/v1/mcp` (Streamable HTTP) |
-| Sign in (OAuth) | clients with OAuth (claude.ai, Claude Desktop, ChatGPT) need only the URL: on the first search they open the RBAi Scholar sign-in page, you enter your email and the one-time code, and click Allow. Searches then use your own account's daily allowance. No key to copy |
+| Sign in (OAuth) | clients with OAuth (claude.ai, Claude Desktop, ChatGPT) need only the URL: when they connect, they open the RBAi Scholar sign-in page, you enter your email and the one-time code, and click Allow. Searches then use your own account's daily allowance. No key to copy |
 | Key | still works everywhere: `Authorization: Bearer rbai_sk_…` or `x-api-key: rbai_sk_…`, or, for a client that cannot set headers, in the URL: `…/v1/mcp?key=rbai_sk_…` |
-| Without a key or sign-in | a client can connect and list the tools, so you can check the setup; a search answers HTTP 401, which tells an OAuth client to sign you in |
+| Without a key or sign-in | every request, connecting and listing the tools included, answers HTTP 401 with a `WWW-Authenticate` header that points to the sign-in details. That is how a client with OAuth knows to sign you in. A client without OAuth needs a key |
 | Get a key | free at <https://thedreamlabinnovations.com/rbai-scholar#quickstart> (20 searches a day); signing in with a new email creates the same free account |
 
 Your assistant decides when to search; you ask in plain language, for example *"find recent papers on
@@ -192,11 +192,10 @@ configuration from the Claude Desktop section.
 
 | You see | Meaning | Fix |
 |---|---|---|
-| The tools are listed, but a search answers 401 or "Searching needs you to sign in to RBAi Scholar" | neither a sign-in nor a key reached the server | in claude.ai or ChatGPT choose sign-in / OAuth and connect; otherwise check the header name, or the `?key=` at the end of the URL |
+| The app cannot connect, or says the server needs authentication (HTTP 401) | neither a sign-in nor a key reached the server | in claude.ai or ChatGPT choose sign-in / OAuth and connect; otherwise check the header name, or the `?key=` at the end of the URL |
 | The app asks you to sign in again | you regenerated or deleted your key, or did not use the app for 30 days | sign in again; it picks up your current key |
 | 403, `invalid_api_key` | the key is unknown, revoked, or was issued in the last minute or two | wait two minutes after creating a key; after regenerating, use the new one |
 | 404, `not_found` | the URL is wrong | use `https://scholar.thedreamlabinnovations.com/v1/mcp` exactly |
-| 429, `mcp_discovery_limit` | over 120 requests in an hour without a key, from one address | add your key, or wait: it resets at the next full hour (the body's `retryAfterSeconds` and `resetsAt` say when) |
 | A search answers that no paper close to the question matches the author, journal or title words | that filter is in too many papers to check one by one | add initials or the full name, a year range, or the subject to the question |
 | A search answers "You've used today's 20 free RBAi Scholar searches" (or 500 Pro searches) | the day's searches are used up | they come back at 00:00 UTC (5:30 am IST); Pro gives 500 a day |
 | 429, `quota_exceeded` | the key sent over 10 times its daily searches in requests of any kind (a client reconnecting in a loop) | it resets at 00:00 UTC (5:30 am IST); check the client's settings |

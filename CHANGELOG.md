@@ -2,6 +2,15 @@
 
 What changed in RBAi Scholar and in this repository, newest first. All dates are in 2026.
 
+## 10 December
+
+- Sign-in: after Allow or Deny, a page takes you back to the app by itself and has a Continue button in case it
+  doesn't. Before, the browser could stay on the sign-in page after Allow in Gemini, because the browser cancelled
+  the redirect to Google's return address.
+- Without a key or sign-in, every MCP request, connecting and listing the tools included, answers HTTP 401 with a
+  `WWW-Authenticate` header. That header is how an app that adds the server, such as Claude's "Add custom
+  connector", can tell that it needs a sign-in. Keys work as before.
+
 ## 22 November
 
 - Descriptions now name all three ways to search: by meaning, by exact terms, or both at once.

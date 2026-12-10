@@ -101,7 +101,7 @@ Your assistant decides when to search. Try:
 | Pro key | 500 a day | ₹49 a month or ₹490 a year |
 
 One key works in your apps and in the REST API, with one allowance for both. Only searches count: connecting an
-app and listing its tools need no key and never use the allowance. Allowances reset at 00:00 UTC (5:30 am in India).
+app and listing its tools never use the allowance. Allowances reset at 00:00 UTC (5:30 am in India).
 
 ## For programmers: the REST API
 
