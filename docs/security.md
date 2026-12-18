@@ -45,7 +45,7 @@ RBAi Scholar runs on Amazon Web Services (AWS), in the us-east-1 region in North
 
 - Since 18 December 2026, no log line holds the text of a search, the filters you set, the identifiers of the papers
   you look up, or the arguments of an MCP tool call. We tested this on the live service that day. We sent 16 requests
-  that carried 23 marked values, and none of the values appeared in any log.
+  that carried 23 marked values, and none of the values appeared in the service's five AWS log groups.
 - For each request, the logs keep the route, the method, the status and the time taken. They also keep the key's
   plan, how many searches the key has made that day, and the name of the app that sent the request when the app gives
   one.
