@@ -1,7 +1,7 @@
 # How RBAi Scholar handles your data
 
 This page says where RBAi Scholar runs, how it handles keys and traffic, what it logs and for how long, and which
-companies see your searches. We checked each statement against the live service on 18 December 2026, and we update
+companies see your searches. We checked each statement against the live service's settings and code on 18 December 2026, and we update
 the page when any of them changes. To report a security problem, follow [SECURITY.md](../SECURITY.md).
 
 ## Where it runs
@@ -12,10 +12,10 @@ RBAi Scholar runs on Amazon Web Services (AWS), in the us-east-1 region in North
   TLS 1.2 or later, and it passes each request to AWS Lambda functions in us-east-1.
 - Our Lambda functions send each search to a Cloudflare Worker. The Worker's placement is set to `aws:us-east-1`, so
   Cloudflare runs it in the data center closest to that region.
-- The Worker turns each search into an embedding, the list of numbers that search by meaning compares. It uses the
+- The Worker turns each search by meaning into an embedding, the list of numbers that such a search compares. It uses the
   Qwen3-Embedding-0.6B model on Cloudflare Workers AI, in our own Cloudflare account. Cloudflare chooses which of its
   data centers runs the model.
-- The Worker then searches Cloudflare Vectorize, Cloudflare Durable Objects and a Cloudflare D1 database in Eastern
+- The Worker then searches Cloudflare Vectorize, Cloudflare Durable Objects and Cloudflare D1 databases in Eastern
   North America. Keyword searches and phrase lookups also use Amazon OpenSearch Service in us-east-1. OpenSearch
   accepts only HTTPS with TLS 1.2 or later, and it encrypts its data on disk and between its nodes.
 - Each account holds an email address and its API key. We keep accounts in Azure Database for PostgreSQL, in
@@ -32,8 +32,8 @@ RBAi Scholar runs on Amazon Web Services (AWS), in the us-east-1 region in North
   never the full address, but your own tools might record it. So use a header or sign-in when you can.
 - API Gateway checks each key and limits how fast it can send requests. The service counts each key's searches per
   day, the counts reset at 00:00 UTC, and the [REST API page](api.md#keys) lists the limits.
-- Our Lambda functions call the Worker over HTTPS. They sign each call with HMAC-SHA256 and a secret that only the
-  two share, and the Worker refuses any call without a valid signature. Your key is never sent to the Worker.
+- Our Lambda functions call the Worker over HTTPS. They sign each call with HMAC-SHA256 and a secret that only our
+  own services hold, and the Worker refuses any call without a valid signature. Your key is never sent to the Worker.
 - We store sign-in tokens only as SHA-256 hashes. The key behind each token is stored encrypted with AES-256-GCM
   under that token, so it can't be read without the token.
 - Our code writes no key or token to any log. A warning line can name a key, but only by its internal API Gateway ID.
@@ -75,8 +75,8 @@ RBAi Scholar runs on Amazon Web Services (AWS), in the us-east-1 region in North
   AI models.
 - Paper records come from OpenAlex under CC0, and we copy them into our own index. So your searches never go to
   OpenAlex.
-- Azure holds account records only. Resend sends the one-time sign-in codes and receives only your email address.
-  Razorpay handles payments for Pro keys. Neither of them sees your searches.
+- Azure holds account records only. Resend sends the one-time sign-in codes, so it receives your email address and
+  the code. Razorpay handles payments for Pro keys. Neither of them sees your searches.
 
 ## Security reviews
 
