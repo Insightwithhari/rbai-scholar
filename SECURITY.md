@@ -32,3 +32,8 @@ out if you'd like to be named.
 
 This repository holds the documentation, the client configurations and the benchmark. The search service's own
 code isn't in it, but reports about the service are welcome through the same private form.
+
+## How the service handles your data
+
+[docs/security.md](docs/security.md) says where RBAi Scholar runs, how it handles keys, what it logs and for how
+long, and which companies see your searches.
