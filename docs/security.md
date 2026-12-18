@@ -81,8 +81,9 @@ RBAi Scholar runs on Amazon Web Services (AWS), in the us-east-1 region in North
 ## Security reviews
 
 - No outside firm has run a penetration test on RBAi Scholar, and we have no SOC 2 or ISO 27001 report.
-- Our own code reviews found and fixed problems such as a missing limit on guesses of sign-in codes, and a Pro upgrade
-  request that didn't prove the email address it named.
+- Our own code reviews cover sign-in, keys and payments. A one-time code works once, expires after 10 minutes and
+  stops working after 5 wrong guesses. Managing a key or upgrading to Pro needs the session token that entering the
+  emailed code returns.
 - Every push to the service's code runs a scan for secrets.
 - Every RBAi Scholar tool only reads. None of them can change any data.
 
