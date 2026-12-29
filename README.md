@@ -1,10 +1,11 @@
 # RBAi Scholar
 
-**Find biomedical papers by what they mean, not only by the words they use.**
+**Find biomedical papers by what they mean, by exact terms, or both at once.**
 
-Ask in plain language from ChatGPT, Claude, Cursor, VS Code or your own code, and get back real papers from
-over 24 million biomedical journal abstracts (more than 20 million of them in PubMed), each with its DOI, authors,
-journal, year, citation count and abstract.
+RBAi Scholar is a remote MCP server and a REST API for semantic search over more than 24 million biomedical journal
+abstracts, more than 20 million of them in PubMed. MCP, the Model Context Protocol, is the standard way AI apps connect
+to outside tools, so you can ask in plain language from ChatGPT, Claude, Cursor or VS Code, or call the API from your
+own code. You get back real papers, each with its DOI, authors, journal, year, citation count and abstract.
 
 [Get a free key](https://thedreamlabinnovations.com/rbai-scholar#quickstart) ·
 [Website](https://thedreamlabinnovations.com/rbai-scholar) ·
