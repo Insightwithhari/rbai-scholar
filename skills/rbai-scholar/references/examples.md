@@ -116,7 +116,7 @@ The answer said the paper is cited 67,073 times, that 37,559 of the citing paper
 
 For example 4, a good answer reads like this:
 
-> Yes. A meta-analysis of five randomised trials with 21,947 participants found that SGLT2 inhibitors reduced cardiovascular death or hospitalisation for heart failure (hazard ratio 0.77, 95% CI 0.72 to 0.82) (Vaduganathan et al., 2022, The Lancet, DOI 10.1016/s0140-6736(22)01429-5, PMID 36041474). An earlier meta-analysis of seven trials with 16,820 patients found a hazard ratio of 0.71 (0.64 to 0.78) for the time to a first hospitalisation for heart failure (Butler et al., 2020, ESC Heart Failure, DOI 10.1002/ehf2.13169, PMID 33586910). I searched RBAi Scholar for meta-analyses from 2020 on. It holds more than 24 million biomedical abstracts but not all of PubMed.
+> Yes. A meta-analysis of five randomised trials with 21,947 participants found that SGLT2 inhibitors reduced cardiovascular death or hospitalisation for heart failure (hazard ratio 0.77, 95% CI 0.72 to 0.82) (Vaduganathan et al., 2022, The Lancet, DOI 10.1016/s0140-6736(22)01429-5, PMID 36041474). An earlier meta-analysis of seven trials with 16,820 patients found a hazard ratio of 0.71 (0.64 to 0.78) for the time to a first hospitalisation for heart failure (Butler et al., 2020, ESC Heart Failure, DOI 10.1002/ehf2.13169, PMID 33586910). I searched RBAi Scholar on 30 December 2026 for meta-analyses from 2020 on. It holds more than 24 million biomedical abstracts but not all of PubMed.
 
 Every number comes from the two abstracts, and every paper is cited by its DOI and PMID.
 
