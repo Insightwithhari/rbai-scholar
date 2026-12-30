@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: If you use this software or its benchmark data, please cite this repository as below.
+message: If you use RBAi Scholar or its benchmark data, please cite the preprint given as preferred-citation.
 type: software
 title: "RBAi Scholar: API and MCP documentation, client configurations and benchmark"
 abstract: >-
@@ -23,3 +23,18 @@ keywords:
   - semantic search
   - information retrieval benchmark
   - Model Context Protocol
+preferred-citation:
+  type: article
+  status: preprint
+  title: "RBAi Scholar: Semantic and hybrid biomedical literature search for researchers and AI assistants"
+  authors:
+    - family-names: Chaudhary
+      given-names: Hariom
+    - family-names: Chowhan
+      given-names: Rimpy Kaur
+  journal: bioRxiv
+  year: 2026
+  month: 11
+  date-published: "2026-11-27"
+  doi: "10.64898/2026.11.26.769466"
+  url: "https://doi.org/10.64898/2026.11.26.769466"

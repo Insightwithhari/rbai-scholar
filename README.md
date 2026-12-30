@@ -196,8 +196,13 @@ belong to their publishers and authors; it has DOIs, PubMed IDs, titles, years a
 
 ## Cite and licence
 
-If you use RBAi Scholar or its benchmark in your work, please cite this repository: [CITATION.cff](CITATION.cff)
-(GitHub's "Cite this repository" button gives ready formats). A paper describing the benchmark is in preparation.
+If you use RBAi Scholar or its benchmark in your work, please cite the preprint that describes them:
+
+> Chaudhary H, Chowhan RK (2026). RBAi Scholar: Semantic and hybrid biomedical literature search for researchers
+> and AI assistants. *bioRxiv*. <https://doi.org/10.64898/2026.11.26.769466>
+
+[CITATION.cff](CITATION.cff) holds the same reference, and GitHub's "Cite this repository" button gives it in ready
+formats.
 
 Code (the scorer, examples and configurations) is MIT ([LICENSE](LICENSE)). The benchmark data, results, figures
 and documentation are CC BY 4.0 ([LICENSE-DATA.md](LICENSE-DATA.md)). Bibliographic metadata comes from OpenAlex
