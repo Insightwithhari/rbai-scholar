@@ -3,7 +3,8 @@
 This repository holds two kinds of material under two licences.
 
 - **Code** is under the MIT License in [LICENSE](LICENSE): `benchmark/score.mjs`, `benchmark/figures.mjs`,
-  `examples/`, `mcp/`, `server.json`, `plugin.json`, `mcp.json`, `package.json` and `.github/`.
+  `examples/`, `mcp/`, `skills/` (the agent skill), `server.json`, `plugin.json`, `mcp.json`, `package.json` and
+  `.github/`.
 - **Data and documentation** are under the Creative Commons Attribution 4.0 International licence (CC BY 4.0),
   https://creativecommons.org/licenses/by/4.0/: `benchmark/data/`, `benchmark/results/`, `benchmark/figures/`,
   the Markdown documents and `CITATION.cff`. When you use them, credit them as given in [CITATION.cff](CITATION.cff).

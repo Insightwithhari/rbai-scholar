@@ -186,6 +186,7 @@ docs/api.md     REST API reference: fields, filters, errors, limits
 docs/mcp.md     setup for ChatGPT, Claude, Claude Code, Cursor, VS Code and others
 mcp/            those app configurations as files
 examples/       Python and Node.js search examples
+skills/         an Agent Skill (SKILL.md) that teaches an AI agent when and how to search RBAi Scholar
 benchmark/      the evaluation: questions, every system's results, the grades, and the scorer
 server.json     the MCP Registry entry
 plugin.json, mcp.json   the Agent Plugins package that plugin directories such as cursor.directory read
@@ -204,9 +205,9 @@ If you use RBAi Scholar or its benchmark in your work, please cite the preprint 
 [CITATION.cff](CITATION.cff) holds the same reference, and GitHub's "Cite this repository" button gives it in ready
 formats.
 
-Code (the scorer, examples and configurations) is MIT ([LICENSE](LICENSE)). The benchmark data, results, figures
-and documentation are CC BY 4.0 ([LICENSE-DATA.md](LICENSE-DATA.md)). Bibliographic metadata comes from OpenAlex
-(CC0) and PubMed. What changed and when: [CHANGELOG.md](CHANGELOG.md). To report a problem or suggest a change, see
-[CONTRIBUTING.md](CONTRIBUTING.md); for anything security-related, [SECURITY.md](SECURITY.md).
+Code (the scorer, examples, configurations and the agent skill) is MIT ([LICENSE](LICENSE)). The benchmark data,
+results, figures and documentation are CC BY 4.0 ([LICENSE-DATA.md](LICENSE-DATA.md)). Bibliographic metadata comes
+from OpenAlex (CC0) and PubMed. What changed and when: [CHANGELOG.md](CHANGELOG.md). To report a problem or suggest a
+change, see [CONTRIBUTING.md](CONTRIBUTING.md); for anything security-related, [SECURITY.md](SECURITY.md).
 
 Made by [The Dream Lab Innovations](https://thedreamlabinnovations.com).
