@@ -7,15 +7,19 @@ and keyword) and PubMed.
 
 ## Which corpus was tested
 
-Every result here describes the 14 October 2026 version of the RBAi Scholar corpus: 11,257,530 records, of
-which 11,149,057 can be returned by a search. A paper describing the benchmark is in preparation; until it
-appears, each result file records when it was measured.
+Every result here describes one fixed version of the RBAi Scholar corpus, the version of 15 September 2026:
+11,257,530 records, of which 11,149,057 can be returned by a search. We counted its records on 15 September 2026,
+before testing began (`results/corpus-stats.json`), and again on 13 November 2026, before the live service began
+adding papers, and both counts were 11,257,530. Files written before the preprint call the same records the
+14 October 2026 version, and the record list below keeps that date in its file names. The preprint describes the
+benchmark: Chaudhary H, Chowhan RK (2026), *bioRxiv*, <https://doi.org/10.64898/2026.11.26.769466>. Each result
+file also records when it was measured.
 
 The live service has added papers since this version (24.6 million records on 16 November 2026), so a search
 sent today can return a different list from the saved one. That does not change any number here: `score.mjs` reads only the saved files in `data/`, needs no
 network, and never contacts the service. The DOI and PubMed ID of every record in the tested version (eight
-gzip tables, with a flag for the records a search can return) will be attached to the v1.0.0 release and
-archived at Zenodo with it, so the tested corpus can be rebuilt. Measurements on later versions will be added
+gzip tables, with a flag for the records a search can return) will be attached to this repository's v1.1.0
+release on GitHub, so the tested corpus can be rebuilt. Measurements on later versions will be added
 as new, dated files, never in place of these. The released questions re-sent on 16 November 2026, at 24.6 million
 records, are `data/live-24m-2026-11-16.jsonl.gz` and `results/live-24m-2026-11-16.json`.
 
@@ -50,7 +54,7 @@ edge deployment 7 of the 86 targets left the top 10 and none entered it. Quoting
 mode, removes the dependence. The reference value for quoted identifiers, 0.709 (61 of 86), scores the two
 quoted terms present in more than 20,000 records as declined, as the reference service does
 (`marked_term_df` in `marked-term-quality.jsonl`); the public service answers such terms. For the
-public-service lists, papers added after the 14 October version were removed before scoring. Every request of
+public-service lists, papers added after the tested version were removed before scoring. Every request of
 these re-runs is released (`data/rerun-*.jsonl.gz`, `data/hybrid-332-live.jsonl`,
 `data/quoted-live-2026-11-14.jsonl`); `score.mjs` checks that these files are unchanged but cannot send the
 requests again.
@@ -93,8 +97,8 @@ the correction and 0.041 after.
 
 - Meaning-based search returns the most relevant pages. Against OpenAlex's meaning-based search, nDCG@10 is
   higher by 0.066 (paired permutation test, p = 0.005) and the source paper is in the top 10 for 33 questions
-  where OpenAlex misses it, against 5 the other way. Against OpenAlex's stronger variant (question and
-  keywords sent together) the nDCG@10 gain of 0.033 is not significant (p = 0.19).
+  where OpenAlex misses it, against 5 the other way. Against OpenAlex's stronger variant (the question with its
+  identifier appended) the nDCG@10 gain of 0.033 is not significant (p = 0.19).
 - Hybrid search puts the exact paper first most often, at the cost of fewer relevant papers around it.
 - Keyword mode is level with PubMed on Hit@10, P@10 and nDCG@10 (no significant difference). Both return fewer
   than ten papers for many questions (5.8 and 6.7 on average); of what they do return, keyword mode's share of
@@ -187,8 +191,8 @@ summaries (the `ci_method` field of each figure file says which).
 | HNSW `ef_search`, 20 queries (a development setting) | `efsearch-tuning` | Hit@10 0.95 at every setting; median search 5.1 s at 2.0×, 3.9 s at 1.2× |
 | Are the 500 target papers in OpenAlex and PubMed? | `coverage-120`, `coverage-500` | all 500 in OpenAlex, 499 in PubMed |
 | The 332 hybrid questions on the public service (edge deployment) | `hybrid-332-live` | Hit@10 0.940, Hit@50 0.976 (reference 0.928, 0.967) |
-| The quoted-term sets on the public service, exact quoted-term ranking (papers added after the 14 Oct version removed) | `quoted-live-2026-11-14` | Hit@10: 332 held-out hybrid questions 0.943 (reference 0.928), identifier queries 0.709 (0.709), graded-study hybrid 0.802 (0.767), relevance-selected terms 0.895 (0.872), fluent questions 0.263 (0.161) |
-| How much of PubMed is in RBAi Scholar: 200 random PubMed papers with an abstract, 2000–2025 | `coverage-sample-200`, `coverage-spotcheck-2026-11-12` | 43 of 200 present (21.5%; 95% CI 16.4–27.7%), on the 14 October 2026 version |
+| The quoted-term sets on the public service, exact quoted-term ranking (papers added after the tested version removed) | `quoted-live-2026-11-14` | Hit@10: 332 held-out hybrid questions 0.943 (reference 0.928), identifier queries 0.709 (0.709), graded-study hybrid 0.802 (0.767), relevance-selected terms 0.895 (0.872), fluent questions 0.263 (0.161) |
+| How much of PubMed is in RBAi Scholar: 200 random PubMed papers with an abstract, 2000–2025 | `coverage-sample-200`, `coverage-spotcheck-2026-11-12` | 43 of 200 present (21.5%; 95% CI 16.4–27.7%), on the tested version |
 | The released questions on the live service at 24.6 million records, 16 Nov 2026 | `live-24m-2026-11-16` | Hit@10: 500 reworded questions, meaning-based 0.638 (reference 0.650), 380 held-out 0.666 (0.676), 328 with a required term, hybrid 0.933 (0.939), identifier queries, keyword 0.779 (0.791); Hit@1 of the 500: 0.304 (0.328) |
 | OpenAlex meaning-based search asked the 500 questions again on 17 Nov 2026, after it moved to Qwen3-Embedding-0.6B | `openalex-500-2026-11-17` | Hit@10 0.458 (September 0.278), 380 held-out 0.482; RBAi meaning-based 0.650 |
 
@@ -268,7 +272,7 @@ figure would plot, with 95% intervals, are in `results/figures/`.
 | `efsearch-tuning` | the HNSW `ef_search` sweep |
 | `rerun-diskann`, `rerun-diskann-postfix`, `rerun-vectorize`, `rerun-vectorize-postfix`, `rerun-cloudflare` | the published searches re-issued on the disk-resident DiskANN index and the edge deployment, 13–14 Oct 2026: `data/rerun-*.jsonl.gz` has one line per request (route, status, latency, ranked identifiers and titles), `data/rerun-grades.jsonl` the 119 newly returned papers graded afterwards, `results/rerun-*.json` the analyses. Recorded on the live service; `score.mjs` checks the files are unchanged but does not recompute them |
 | `hybrid-332-live` | the 332 hybrid questions sent again to the live service on 12 Nov 2026: per question, the status, time, which index answered and the target's rank (identifiers and ranks only) |
-| `quoted-live-2026-11-14` | every quoted-term set (86 identifier queries, 118 fluent questions, 86 graded-study hybrid queries, 86 relevance-selected terms, 332 held-out hybrid questions) sent to the public service on 14 Nov 2026, which ranks quoted terms exactly: per search, the status, route, published rank and ranked identifiers, each flagged by membership of the 14 October version (identifiers and ranks only). Recorded on the live service; `score.mjs` checks the files are unchanged |
+| `quoted-live-2026-11-14` | every quoted-term set (86 identifier queries, 118 fluent questions, 86 graded-study hybrid queries, 86 relevance-selected terms, 332 held-out hybrid questions) sent to the public service on 14 Nov 2026, which ranks quoted terms exactly: per search, the status, route, published rank and ranked identifiers, each flagged by membership of the tested version (`in_2026_10_14`; identifiers and ranks only). Recorded on the live service; `score.mjs` checks the files are unchanged |
 | `live-24m-2026-11-16` | the released questions re-sent unchanged, at their published depths, to the public service on 16 Nov 2026, at 24,610,186 records: the 500 reworded questions, the 86 graded-study questions in the three modes, the 332 held-out hybrid questions and the quoted-term sets, 1,756 searches. `data/live-24m-2026-11-16.jsonl.gz` has one line per search (status, timings, the DOIs and PubMed IDs returned, the target's rank; identifiers and ranks only), `results/live-24m-2026-11-16.json` the summary, with paired comparisons against the reference and the October edge run. Recorded on the live service; `score.mjs` checks the files are unchanged |
 | `openalex-500-2026-11-17` | the 500 reworded questions sent again to OpenAlex semantic search on 17 Nov 2026, after OpenAlex documented its switch to Qwen3-Embedding-0.6B, through the code of the September run: per question the attempt that was answered, the target's rank (and its September rank), and the returned identifiers, titles, years and relevance scores; `results/openalex-500-2026-11-17.json` the scored summary. Recorded on OpenAlex; `score.mjs` checks the files are unchanged |
 | `round2-2026-11-17` | the graded study judged again in one round (round 2, 17 Nov 2026): all 5,752 pairs of every configuration in the graded-relevance table, the September lists and OpenAlex's lists re-queried on 17 Nov 2026, graded blind by Claude Haiku 5.5 (three batches graded again by an independent session, the pre-registered test-retest check): `data/round2-2026-11-17.jsonl.gz` has the re-queried lists, every round-2 grade with its reason (by question and paper, no abstract text) and the retest grades; `results/round2-graded-2026-11-17.json` the scored summary. `score.mjs` checks the files are unchanged |
@@ -286,7 +290,8 @@ records carried no identifier at all and have `doc_key: null`; they score as not
 analysis.
 
 `system` names: `rbai_semantic`, `rbai_keyword`, `rbai_hybrid`, `openalex_semantic`, `openalex_keyword`,
-`openalex_combined_semantic` and `openalex_combined_keyword` (question and keyword query sent together), and
+`openalex_combined_semantic` and `openalex_combined_keyword` (the question with its identifier appended, the text
+hybrid search received without the quotation marks: `combined_query` in `questions.json`), and
 `pubmed_keyword`. `status` is `ok`, `declined` (refused as too broad) or `error`; a declined or failed search
 counts as returning nothing.
 
@@ -297,8 +302,11 @@ Relevant means 2 or 3. `judged_on_title_only` marks the 589 papers for which no 
 
 1. **Targets.** Papers sampled from the corpus evenly across five citation bands (0–9, 10–49, 50–199, 200–999,
    1,000 or more), so lightly cited work, half the corpus, is properly represented.
-2. **Questions.** For each target, a question a researcher might ask, sharing no phrase longer than two words
-   with the paper, plus a short keyword query for the same need.
+2. **Questions.** For each target, a language model (Claude Opus 5) wrote a question a researcher might ask,
+   working from the title and abstract and told to avoid the paper's distinctive wording. Measured afterwards,
+   the longest phrase a question shares with its abstract is two words or fewer for 400 of the 500 known-item
+   questions and three to five words for the other 100 (`overlap_with_abstract` in `known-item-500.jsonl`). Each
+   graded question also has a short keyword query for the same need.
 3. **Runs.** Each question sent to every system; the top 10 kept for grading and the top 50 for depth.
 4. **Pool and grades.** The union of every system's top 10 and the source paper, deduplicated, graded 0–3 by
    blinded judges that saw only the question, title and abstract, with a written reason for each grade

@@ -6,7 +6,7 @@
     "question": "the question as a researcher would ask it, avoiding the target paper's distinctive wording. Overlap with the abstract was measured afterwards: the longest shared phrase is two words or fewer for 74 of these 86 questions and three to five words for 12",
     "keyword_query": "a short keyword query for the same need (sent to keyword systems)",
     "identifier": "the most specific term in it (a gene, compound or acronym), when there is one",
-    "combined_query": "question and keyword query together (OpenAlex combined runs)",
+    "combined_query": "the question with its identifier appended (OpenAlex combined runs): the text hybrid search received, without the quotation marks",
     "marked_query": "the question with its identifier marked as a required term (RBAi hybrid)"
   },
   "questions": [

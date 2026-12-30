@@ -134,11 +134,12 @@ Every field, filter and error: [docs/api.md](docs/api.md). Python and Node.js ex
 We tested it against PubMed, OpenAlex and NIH's LitSense 2.0. Every number can be recomputed from the files in
 this repository with one command.
 
-The tests ran on the corpus as it stood on 14 October 2026 (11.26 million records). The live service keeps
-adding papers (24.6 million records on 16 November 2026), so the same question asked later can bring back a
-slightly different list. On that day we re-sent the same questions to the live service: questions in your own
-words found their paper in the top 10 for 63.8% (65.0% on the tested version), questions with one required term
-for 93.3% (93.9%), and short identifier queries in keyword mode for 77.9% (79.1%):
+The tests ran on one fixed version of the corpus, the version of 15 September 2026: 11,257,530 records, of which
+11,149,057 can be returned by a search. Older files in this repository call the same records the 14 October 2026
+version. The live service keeps adding papers (24.6 million records on 16 November 2026), so the same question
+asked later can bring back a slightly different list. On 16 November we re-sent the same questions to the live
+service: questions in your own words found their paper in the top 10 for 63.8% (65.0% on the tested version),
+questions with one required term for 93.3% (93.9%), and short identifier queries in keyword mode for 77.9% (79.1%):
 [benchmark/results/live-24m-2026-11-16.json](benchmark/results/live-24m-2026-11-16.json). The published numbers
 don't change with it: they are recomputed from the saved results in this repository, not from new searches.
 Results on newer versions of the corpus will be added as new, dated files next to these, never in their place.

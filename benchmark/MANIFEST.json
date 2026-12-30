@@ -3,12 +3,13 @@
   "generated_by": "benchmark/scripts/export-public-release.mjs in the private analysis repository",
   "source_commit": "a59c680fb351dc21df74ce3297e2761d370cc68b",
   "edited_after_export": {
-    "what": "descriptive text only (method notes, error messages, provenance strings and account fields), shortened for the public release; no measured value changed",
+    "what": "descriptive text only (method notes, error messages, provenance strings, account fields and, on 31 Dec 2026, the combined_query description in questions.json), shortened or corrected for the public release; no measured value changed",
     "files": [
       "benchmark/data/coverage-spotcheck-2026-11-12.json",
       "benchmark/data/handplaced-graded-relevance.jsonl",
       "benchmark/data/hybrid-332.jsonl",
       "benchmark/data/litsense-hybrid-332.jsonl",
+      "benchmark/data/questions.json",
       "benchmark/data/rerun-grades.jsonl",
       "benchmark/results/corpus-stats.json",
       "benchmark/results/coverage-sample-200.json",
@@ -220,8 +221,8 @@
   "files": [
     {
       "path": "benchmark/data/questions.json",
-      "bytes": 86866,
-      "sha256": "52b209e94f91692b8b9323181b52a380082591a954cf30b0c60319b5afddc11b"
+      "bytes": 86934,
+      "sha256": "c9da8c68e19e161445a125bab5eb7ce75264394571c8f1cf0860eda75e89937c"
     },
     {
       "path": "benchmark/data/runs-top10.jsonl",
