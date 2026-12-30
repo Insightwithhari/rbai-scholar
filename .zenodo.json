@@ -1,0 +1,48 @@
+{
+  "upload_type": "dataset",
+  "title": "RBAi Scholar: biomedical literature search benchmark, API and MCP documentation",
+  "description": "<p>RBAi Scholar searches more than 24 million biomedical journal abstracts, more than 20 million of them in PubMed, by meaning, by exact terms, or both at once. It answers through a REST API and a remote MCP (Model Context Protocol) server. This record archives its public repository: the benchmark that tested it, the scorer that recomputes every published figure, and the documentation of the API and the MCP server.</p><p>The benchmark is a test collection for biomedical literature search. It holds 500 known-item questions, each written by a language model from one paper's title and abstract, with that paper's DOI and PubMed ID as the target (120 development and 380 held-out targets). It also holds 86 graded questions whose pooled results received 4,389 relevance grades from 0 to 3, each with the judge's written reason, a second blinded round of 5,752 grades, and the saved rankings of RBAi Scholar, OpenAlex, PubMed and NIH's LitSense 2.0. Running node benchmark/score.mjs (Node.js 18 or newer, nothing to install) recomputes every published figure from these files without contacting any service.</p><p>Limits: blinded language-model judges gave the grades, one judge per pair, so there is no human agreement figure. Only papers that some system returned were judged. Abstract text is not included, because abstracts belong to their publishers and authors. The Dream Lab Innovations made the benchmark and also makes RBAi Scholar, one of the compared systems.</p><p>The preprint describes the service and the benchmark: Chaudhary H, Chowhan RK (2026). RBAi Scholar: Semantic and hybrid biomedical literature search for researchers and AI assistants. bioRxiv. https://doi.org/10.64898/2026.11.26.769466</p><p>Licences: the benchmark's data, results and figures, and the documentation, are under CC BY 4.0 (LICENSE-DATA.md). The code (benchmark/score.mjs, benchmark/figures.mjs, the examples, the client configurations and the agent skill) is under the MIT License (LICENSE).</p>",
+  "creators": [
+    {
+      "name": "Chaudhary, Hariom",
+      "affiliation": "The Dream Lab Innovations, Faridabad, India",
+      "orcid": "0009-0004-5324-4380"
+    },
+    {
+      "name": "Chowhan, Rimpy Kaur",
+      "affiliation": "Department of Biomedical Science, Acharya Narendra Dev College, University of Delhi, New Delhi, India; The Dream Lab Innovations, Faridabad, India",
+      "orcid": "0000-0002-4390-6326"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "biomedical literature search",
+    "information retrieval",
+    "benchmark",
+    "test collection",
+    "semantic search",
+    "hybrid search",
+    "keyword search",
+    "known-item retrieval",
+    "relevance judgments",
+    "PubMed",
+    "OpenAlex",
+    "LitSense",
+    "Model Context Protocol",
+    "bioinformatics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.64898/2026.11.26.769466",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.6084/m9.figshare.7722905.v1",
+      "relation": "references",
+      "resource_type": "dataset"
+    }
+  ]
+}

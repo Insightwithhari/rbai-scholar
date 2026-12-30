@@ -2,6 +2,37 @@
 
 What changed in RBAi Scholar and in this repository, newest first. All dates are in 2026.
 
+## 31 December
+
+- The documentation now matches the live service. A search by meaning reads a query of up to 8,000 bytes
+  (8,000 characters of plain English) whole, and keyword search reads every word. `topK` goes up to 400 for
+  searches by meaning and similar papers, 200 for keyword search and 100 for a paper's references and citing papers.
+  A paper's references and citing papers come most similar to that paper first. `oaStatus` takes OpenAlex's six
+  values: gold, diamond, hybrid, bronze, green and closed. The changes are in [docs/api.md](docs/api.md),
+  [docs/mcp.md](docs/mcp.md) and the agent skill's `references/tools.md`.
+- The READMEs call the tested corpus the version of 15 September 2026, as the preprint does. Older files call the
+  same 11,257,530 records the 14 October 2026 version.
+- The benchmark README says what the questions share with their abstracts, as measured, and the preprint replaces
+  the note that a paper was in preparation.
+- `combined_query` in `benchmark/data/questions.json` is described as what it is: the question with its identifier
+  appended. `benchmark/MANIFEST.json` records the file's new checksum, and no measured value changed.
+- Added `.zenodo.json`, the description Zenodo reads when it archives a release.
+
+## 30 December
+
+- Added an Agent Skill in [skills/rbai-scholar](skills/rbai-scholar): when and how an AI agent should search
+  RBAi Scholar, with worked examples run on the live service.
+- Added `gemini-extension.json` and `.mcp.json` for the Gemini CLI extension gallery and plugin directories.
+- The README and CITATION.cff cite the preprint.
+
+## 29 December
+
+- The README opening names the three ways to search and the remote MCP server.
+
+## 18 December
+
+- Added [docs/security.md](docs/security.md): how RBAi Scholar handles your data.
+
 ## 10 December
 
 - Sign-in: after Allow or Deny, a page takes you back to the app by itself and has a Continue button in case it
@@ -10,6 +41,12 @@ What changed in RBAi Scholar and in this repository, newest first. All dates are
 - Without a key or sign-in, every MCP request, connecting and listing the tools included, answers HTTP 401 with a
   `WWW-Authenticate` header. That header is how an app that adds the server, such as Claude's "Add custom
   connector", can tell that it needs a sign-in. Keys work as before.
+
+## 5 December
+
+- A query and `topK` are taken whole up to the service's real limits, and a request past a limit is refused with
+  the limit named. Before, a query was cut at 2,000 characters and a `topK` above 100 was lowered to 100, both
+  without a word.
 
 ## 22 November
 
