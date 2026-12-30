@@ -42,14 +42,14 @@ curl -s https://scholar.thedreamlabinnovations.com/v1/corpus/search \
 
 | Field | Type | | |
 |---|---|---|---|
-| `query` | string | required | up to 2,000 characters; longer is cut |
+| `query` | string | required | semantic mode reads up to 8,000 bytes of UTF-8 (8,000 characters of plain English) whole and refuses a longer query with `query_too_long`; keyword mode reads every word |
 | `mode` | string | `semantic` (default) or `keyword` | |
-| `topK` | integer | 1–100, default 20 | |
-| `offset` | integer | 0 (default) to 199 | skip this many ranked results: the next page of 20 is `offset` 20. `offset` + `topK` is at most 200, and pages of one query and `topK` never repeat a paper |
+| `topK` | integer | 1–400 in semantic mode, 1–200 in keyword mode, default 20 | a larger number is refused with `top_k_too_large`, not lowered |
+| `offset` | integer | 0 (default) to 199 | skip this many ranked results: the next page of 20 is `offset` 20. A later page needs `offset` + `topK` of at most 200, so a first page of more than 200 papers has no next page. Pages of one query and `topK` never repeat a paper |
 | `format` | string | `json` (default), `ris`, `bibtex` | `ris` and `bibtex` return the papers as a citation file instead of JSON ([below](#citation-files-format)) |
 | `yearFrom`, `yearTo` | integer | | publication years, inclusive |
 | `isOpenAccess` | boolean | | |
-| `oaStatus` | string | | open-access status as OpenAlex records it, e.g. `gold`, `green`, `bronze`, `closed` |
+| `oaStatus` | string | `gold`, `diamond`, `hybrid`, `bronze`, `green` or `closed` | open-access status as OpenAlex records it, matched exactly. To find every open-access paper, use `isOpenAccess` |
 | `minCitations` | integer | | |
 | `type` | string | | e.g. `article`, which nearly every paper is; to find reviews or trials, use `studyType` |
 | `studyType` | string or array | one or more of `randomized controlled trial`, `clinical trial`, `meta-analysis`, `systematic review`, `review`, `practice guideline`, `case report`, `observational study` | papers of any of these PubMed publication types. A type includes its narrower ones, as in PubMed: `clinical trial` also finds randomized controlled trials, `review` also finds systematic reviews. Only papers with a PubMed ID have types |
@@ -170,7 +170,8 @@ curl -s https://scholar.thedreamlabinnovations.com/v1/corpus/similar \
 | Field | Type | | |
 |---|---|---|---|
 | `id` | string | required | one PubMed ID or DOI |
-| `topK`, `offset`, `format` | | as in `POST /search` | |
+| `topK` | integer | 1–400, default 20 | a larger number is refused with `top_k_too_large` |
+| `offset`, `format` | | as in `POST /search` | |
 | `yearFrom`, `yearTo`, `isOpenAccess`, `oaStatus`, `minCitations`, `type`, `studyType`, `journal`, `author`, `language`, `titleSearch` | | as in `POST /search` | `doi` and `pmid` are not taken: `id` names the paper |
 
 The answer has `seed` (the paper you named), `results` in the search result shape, and `ranking`. Papers are
@@ -181,8 +182,9 @@ measured), and the seed itself is left out. A paper that is not in the collectio
 
 ## POST /references and POST /citing
 
-A paper's references, or the papers that cite it, among the papers in RBAi Scholar, most cited first. Citation links
-come from OpenAlex.
+A paper's references, or the papers that cite it, among the papers in RBAi Scholar. The most similar to that paper
+come first, by the cosine similarity of their stored embeddings, and papers without a stored embedding come after
+them, most cited first. Citation links come from OpenAlex.
 
 ```bash
 curl -s https://scholar.thedreamlabinnovations.com/v1/corpus/references \
@@ -208,12 +210,13 @@ curl -s https://scholar.thedreamlabinnovations.com/v1/corpus/references \
   "topK": 20,
   "count": 20,
   "results": [
-    { "rank": 1, "doi": "10.1126/science.1160809", "pmid": "19460998",
-      "title": "Understanding the Warburg Effect: The Metabolic Requirements of Cell Proliferation",
-      "year": "2009", "journal": "Science", "citations": 16285, "…": "…" }
+    { "rank": 1, "doi": "10.1093/carcin/bgp127", "pmid": "19468060",
+      "title": "Cancer-related inflammation, the seventh hallmark of cancer: links to genetic instability",
+      "year": "2009", "journal": "Carcinogenesis", "citations": 2891, "similarity": 0.736207, "…": "…" }
   ],
   "tookMs": 614,
-  "order": "most cited first",
+  "order": "most similar to the paper first (the cosine similarity of their stored embeddings); papers without a stored embedding after them, most cited first",
+  "ranking": "similarity",
   "source": "OpenAlex referenced_works: the works this paper cites that are papers in the corpus"
 }
 ```
@@ -224,7 +227,9 @@ curl -s https://scholar.thedreamlabinnovations.com/v1/corpus/references \
 | `total` | `/references`: the works it cites, as OpenAlex lists them; `/citing`: its citation count |
 | `inCorpus` | how many of those are papers in RBAi Scholar |
 | `listed` | how many of them can be paged through: a paper keeps its 500 most cited |
-| `results` | each with `rank` and the `/papers` fields, most cited first |
+| `results` | each with `rank`, the `/papers` fields and `similarity` (to the paper you named; `null` for a paper without a stored embedding), in the order `order` names |
+| `order` | how the list is ordered, in words |
+| `ranking` | `similarity` (most similar first, as above), or `citations` (most cited first) |
 
 A paper that is not in RBAi Scholar answers `404` `paper_not_found`. When the list is not available, the answer is
 `422` `no_citation_data`, never an empty list: for `/references`, when OpenAlex lists no references for the paper; for
@@ -257,6 +262,8 @@ Every error is JSON with `error` (a sentence) and usually `code`.
 | HTTP | `code` | Meaning | What to do |
 |---|---|---|---|
 | 400 | (none) | the request is malformed: no `query`, an unknown `mode`, `yearFrom` after `yearTo`, an `offset` with `offset` + `topK` over 200, an unknown `format`, more than 50 `ids`, an unknown `studyType`, `offset` + `topK` over 500 on `/references` or `/citing` | fix the request |
+| 400 | `top_k_too_large` | `topK` above the route's most: 400 for semantic search and `/similar`, 200 for keyword search, 100 for `/references` and `/citing` | ask for that many or fewer; on `/references` and `/citing`, read the rest with `offset` |
+| 400 | `query_too_long` | a semantic query over 8,000 bytes of UTF-8 | send the query's central sentences, or use keyword mode, which reads every word |
 | 400 | `query_too_broad`, `quoted_term_too_common` | a keyword query, or an author, journal or title filter, matches too many papers to rank in time | add a more specific term or narrow the filter, as the message suggests |
 | 401 | `missing_api_key` | no key, on a route that needs one | send a key |
 | 404 | `paper_not_found` | `/similar`, `/references`, `/citing`: the paper is not in RBAi Scholar | check the identifier; not counted |

@@ -17,10 +17,10 @@
 | `search_corpus_keyword` | `POST /search` with `"mode": "keyword"` | the same | papers that contain the exact terms |
 | `get_papers` | `POST /papers` | `ids`, 1 to 50 PMIDs or DOIs | each paper found, in the order asked, plus `notFound` (valid identifiers not in RBAi Scholar) and `unrecognized` (neither a PMID nor a DOI) |
 | `find_similar_papers` | `POST /similar` | `id` (one PMID or DOI), `topK`, filters | the papers closest in meaning to that paper, the paper itself left out |
-| `get_references` | `POST /references` | `id`, `topK`, `offset` | the papers it cites that are in RBAi Scholar, and how many works it cites in all |
-| `get_citing_papers` | `POST /citing` | `id`, `topK`, `offset` | the papers in RBAi Scholar that cite it, up to the 500 most cited, and how often it is cited in all |
+| `get_references` | `POST /references` | `id`, `topK`, `offset` | the papers it cites that are in RBAi Scholar, the most similar to it first, and how many works it cites in all |
+| `get_citing_papers` | `POST /citing` | `id`, `topK`, `offset` | the papers in RBAi Scholar that cite it (the 500 most cited of them), the most similar to it first, and how often it is cited in all |
 
-The two search tools take a `query` of up to 2,000 characters. Identifiers can be written in any common form: `21376230`, `PMID: 21376230`, a pubmed.ncbi.nlm.nih.gov link, or a DOI with or without `https://doi.org/` or `doi:`. Citation links come from OpenAlex. Each citation answer says how its papers are ordered.
+`search_corpus` reads a query of up to 8,000 bytes, which is 8,000 characters of plain English, and refuses a longer one with the limit named. `search_corpus_keyword` reads every word. `topK` goes up to 400 for `search_corpus` and `find_similar_papers`, 200 for `search_corpus_keyword` and 100 for `get_references` and `get_citing_papers`, and a larger number is refused. Identifiers can be written in any common form: `21376230`, `PMID: 21376230`, a pubmed.ncbi.nlm.nih.gov link, or a DOI with or without `https://doi.org/` or `doi:`. Citation links come from OpenAlex. Each citation answer says how its papers are ordered.
 
 **Keyword syntax.** Bare terms are combined with AND. `OR` joins alternatives. `NOT term` or `-term` leaves a term out. `"quoted words"` must be adjacent and in that order. A keyword query that matches too many papers to rank in time is declined with a suggestion.
 
@@ -36,7 +36,7 @@ The two search tools take a `query` of up to 2,000 characters. Identifiers can b
 | `studyType` | one or more of `randomized controlled trial`, `clinical trial`, `meta-analysis`, `systematic review`, `review`, `practice guideline`, `case report`, `observational study`. A type includes its narrower ones, as in PubMed, so `clinical trial` also finds randomized controlled trials and `review` also finds systematic reviews. Only papers with a PMID have types |
 | `author`, `journal`, `titleSearch` | whole words, in any case |
 | `isOpenAccess` | open-access papers only |
-| `oaStatus` | open-access status as OpenAlex records it, such as `gold`, `green` or `closed` |
+| `oaStatus` | open-access status as OpenAlex records it: `gold`, `diamond`, `hybrid`, `bronze`, `green` or `closed`. The tool description also names `open`, but that is not an OpenAlex value and matches no paper. Use `isOpenAccess` for every open-access paper |
 | `minCitations` | at least this many citations |
 | `language` | a language code, such as `en` |
 | `doi`, `pmid` | look up one known paper (the search tools only) |
@@ -68,6 +68,7 @@ Every REST error is JSON with `error` (a sentence) and usually `code`. MCP tools
 | HTTP | `code` | Meaning | What to do |
 |---|---|---|---|
 | 400 | (none) | a malformed request, such as no `query`, an unknown `mode` or `studyType`, `yearFrom` after `yearTo`, more than 50 `ids`, or `offset` + `topK` over the limit | fix the request |
+| 400 | `top_k_too_large`, `query_too_long` | `topK` over the tool's most, or a search by meaning over 8,000 bytes | ask for fewer papers, or send the query's central sentences or use keyword search |
 | 400 | `query_too_broad`, `quoted_term_too_common` | a keyword query, or an author, journal or title filter, matches too many papers to rank in time | add a more specific term or narrow the filter |
 | 401 | `missing_api_key` | no key on a REST route that needs one. The MCP endpoint answers 401 with a `WWW-Authenticate` header when there is no sign-in or key | sign in, or send a key |
 | 403 | `invalid_api_key` | the key is unknown or revoked, or was issued a minute or two ago | wait, or use the current key |

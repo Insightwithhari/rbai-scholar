@@ -20,31 +20,36 @@ open access only"*.
 | `search_corpus_keyword` | exact terms: gene symbols (`TP53`), variants (`p.Gly12Asp`, `rs334`), accessions, `"quoted phrases"`, `AND` / `OR` / `NOT` |
 | `get_papers` | up to 50 PubMed IDs or DOIs at once: each paper's record, and which identifiers are not in RBAi Scholar. Your assistant can check that a reference exists, or read a paper you name |
 | `find_similar_papers` | one paper (PMID or DOI) in, the papers closest to it in meaning out, the paper itself left out |
-| `get_references` | one paper (PMID or DOI) in, the papers it cites that are in RBAi Scholar out, most cited first, with how many works it cites in all |
-| `get_citing_papers` | one paper in, the papers in RBAi Scholar that cite it out, most cited first (up to the 500 most cited), with how often it is cited in all |
+| `get_references` | one paper (PMID or DOI) in, the papers it cites that are in RBAi Scholar out, the most similar to that paper first, with how many works it cites in all |
+| `get_citing_papers` | one paper in, the papers in RBAi Scholar that cite it out (the 500 most cited of them), the most similar to that paper first, with how often it is cited in all |
 
-The two search tools take `query` (required, up to 2,000 characters) and `topK` (default 20, at most 100), and these
-optional filters: `yearFrom`, `yearTo`, `isOpenAccess`, `minCitations`, `type`, `oaStatus`, `journal`, `language`,
+The two search tools take `query` (required) and `topK` (default 20). `search_corpus` reads a query of up to 8,000
+bytes (8,000 characters of plain English) whole, refuses a longer one with the limit named, and returns up to 400
+papers. `search_corpus_keyword` reads every word of its query and returns up to 200 papers. Both take these optional
+filters: `yearFrom`, `yearTo`, `isOpenAccess`, `minCitations`, `type`, `oaStatus`, `journal`, `language`,
 `author`, and `doi`, `pmid` and `titleSearch` for looking up a known paper (`author`, `journal` and `titleSearch` match
-whole words). `find_similar_papers` takes `id` and the same `topK` and filters (not `doi` or `pmid`). Nearly every
+whole words). `oaStatus` takes OpenAlex's six values: `gold`, `diamond`, `hybrid`, `bronze`, `green` and `closed`.
+The tools' own descriptions also name `open`, but that is not one of OpenAlex's values and matches no paper, so use
+`isOpenAccess` to find every open-access paper. `find_similar_papers` takes `id`, `topK` (up to 400) and the same filters (not `doi` or `pmid`). Nearly every
 paper has the type `article`; to find trials, reviews or guidelines, use `studyType`: one or more of randomized
 controlled trial, clinical trial, meta-analysis, systematic review, review, practice guideline, case report and
 observational study (PubMed's publication types, so only papers with a PubMed ID have them; clinical trial includes the
 randomized ones, review the systematic ones). `find_similar_papers` takes it too. Try: *"Meta-analyses since 2020 on
-SGLT2 inhibitors in heart failure."* `get_references` and `get_citing_papers` take `id`, `topK`, `offset` and
-`format`; their citation links come from OpenAlex. When a paper's reference list or citing papers are not available
+SGLT2 inhibitors in heart failure."* `get_references` and `get_citing_papers` take `id`, `topK` (up to 100),
+`offset` and `format`; their citation links come from OpenAlex. They list the most similar papers first, by the cosine
+similarity of the stored embeddings, and papers without a stored embedding after them, most cited first. When a paper's reference list or citing papers are not available
 (OpenAlex lists no references for it, or the paper has no DOI or is newer than the links), the tool says so instead of
 answering an empty list.
 
-Every tool except `get_papers` takes `offset` for the next page (0, then `topK`, then 2 × `topK`; `offset` + `topK` at
-most 200, or 500 for `get_references` and `get_citing_papers`). Every tool takes `format`: leave it out for the
+Every tool except `get_papers` takes `offset` for the next page (0, then `topK`, then 2 × `topK`). A later page needs
+`offset` + `topK` of at most 200, or 500 for `get_references` and `get_citing_papers`. Every tool takes `format`: leave it out for the
 readable list, or ask for `ris` (Zotero, Mendeley, EndNote) or `bibtex` (Zotero, Mendeley, LaTeX) to get a citation
 file your assistant can hand you to save, or `json`.
 Try: *"Find 20 recent papers on ferroptosis in liver cancer and give me them as RIS for Zotero."*
 
 Each result gives the title, authors, year, journal, DOI, PMID, citations, open-access status, article type, PubMed
-study types when it has any, and abstract. With many results the abstracts are shortened (about 160 characters at
-100 results), and the answer says so. Titles, abstracts and journal names are plain text: publisher markup such as
+study types when it has any, and abstract. With many results the abstracts are shortened, to no fewer than 160
+characters, and the answer says so. Titles, abstracts and journal names are plain text: publisher markup such as
 `<scp>` or `<sup>` is removed (`Ca<sup>2+</sup>` reads `Ca2+`) and HTML entities are decoded.
 
 Only searches count against your key's daily allowance (20 a day free, 500 with Pro): each call of any of the six
