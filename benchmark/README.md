@@ -5,6 +5,8 @@ Everything needed to recompute the published retrieval figures, without abstract
 against `results/`. Systems compared: RBAi Scholar (meaning-based, keyword and hybrid), OpenAlex (meaning-based
 and keyword) and PubMed.
 
+The same data files are also a Hugging Face dataset, with a viewer: [thdi/rbai-scholar-benchmark](https://huggingface.co/datasets/thdi/rbai-scholar-benchmark).
+
 ## Which corpus was tested
 
 Every result here describes one fixed version of the RBAi Scholar corpus, the version of 15 September 2026:

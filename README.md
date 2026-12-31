@@ -9,7 +9,7 @@ own code. You get back real papers, each with its DOI, authors, journal, year, c
 
 [Get a free key](https://thedreamlabinnovations.com/rbai-scholar#quickstart) ·
 [Website](https://thedreamlabinnovations.com/rbai-scholar) ·
-[Setup for every app](docs/mcp.md) · [REST API](docs/api.md) · [How we tested it](benchmark/README.md)
+[Setup for every app](docs/mcp.md) · [REST API](docs/api.md) · [How we tested it](benchmark/README.md) · [Try it on Hugging Face](https://huggingface.co/spaces/thdi/rbai-scholar)
 
 [![Featured on Toolome](https://toolome.bio/badge/featured.svg)](https://toolome.bio/tools/rbai-scholar/?ref=badge)
 
