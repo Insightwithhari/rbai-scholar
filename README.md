@@ -1,17 +1,83 @@
-# RBAi Scholar
+<p align="center">
+  <img alt="The RBAi Scholar mark: an open book with a network of citation nodes" src="https://raw.githubusercontent.com/Insightwithhari/rbai-scholar/main/assets/rbai-scholar-logo.svg" width="96">
+</p>
 
-**Find biomedical papers by what they mean, by exact terms, or both at once.**
+<h1 align="center">RBAi Scholar</h1>
+
+<p align="center"><b>Find biomedical papers by what they mean, by exact terms, or both at once.</b></p>
+
+<!-- Each badge states one fact and links to the page that proves it. Star, fork and download counts are left out
+on purpose, and so is a CI badge, because GitHub Actions don't run on this account for now. -->
+<p align="center">
+  <a href="https://doi.org/10.64898/2026.11.26.769466"><img alt="bioRxiv preprint, DOI 10.64898/2026.11.26.769466" src="https://img.shields.io/badge/bioRxiv-10.64898%2F2026.11.26.769466-B31B1B"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Insightwithhari%2Frbai-scholar/versions/latest"><img alt="Listed in the MCP Registry as io.github.Insightwithhari/rbai-scholar" src="https://img.shields.io/badge/MCP_Registry-io.github.Insightwithhari%2Frbai--scholar-0B65C9?logo=modelcontextprotocol&logoColor=white"></a>
+  <a href="https://bio.tools/rbai-scholar"><img alt="Listed in bio.tools as rbai-scholar" src="https://img.shields.io/badge/bio.tools-rbai--scholar-0B65C9"></a>
+  <br>
+  <a href="https://toolome.bio/tools/rbai-scholar/?ref=badge"><img alt="Featured on Toolome" src="https://toolome.bio/badge/featured.svg"></a>
+  <a href="https://huggingface.co/spaces/thdi/rbai-scholar"><img alt="Open the RBAi Scholar search in a Hugging Face Space" src="https://huggingface.co/datasets/huggingface/badges/raw/main/open-in-hf-spaces-sm.svg"></a>
+  <a href="https://huggingface.co/datasets/thdi/rbai-scholar-benchmark"><img alt="The benchmark as a Hugging Face dataset" src="https://huggingface.co/datasets/huggingface/badges/raw/main/dataset-on-hf-sm.svg"></a>
+  <a href="LICENSE"><img alt="Code licence: MIT" src="https://img.shields.io/badge/code-MIT-64748B"></a>
+  <a href="LICENSE-DATA.md"><img alt="Benchmark data licence: CC BY 4.0" src="https://img.shields.io/badge/benchmark_data-CC_BY_4.0-64748B"></a>
+  <!-- Zenodo: once Zenodo is switched on for this repository and archives a release, add its DOI badge here, as
+  rbai-cli's README does. Use the concept DOI that Zenodo shows, which always points to the newest version:
+  <a href="https://doi.org/10.5281/zenodo.NUMBER"><img alt="DOI 10.5281/zenodo.NUMBER" src="https://zenodo.org/badge/DOI/10.5281/zenodo.NUMBER.svg"></a> -->
+</p>
+
+<p align="center">
+  <a href="https://thedreamlabinnovations.com/rbai-scholar#quickstart">Get a free key</a> ·
+  <a href="https://thedreamlabinnovations.com/rbai-scholar">Website</a> ·
+  <a href="docs/mcp.md">Setup for every app</a> ·
+  <a href="docs/api.md">REST API</a> ·
+  <a href="benchmark/README.md">How we tested it</a> ·
+  <a href="https://huggingface.co/spaces/thdi/rbai-scholar">Try it on Hugging Face</a>
+</p>
+
+<p align="center">
+  <img alt="RBAi Scholar: 24.6 million biomedical abstracts, searched by meaning. 20M+ in PubMed. REST API and MCP server. Free API key, 20 searches a day." src="https://raw.githubusercontent.com/Insightwithhari/rbai-scholar/main/assets/rbai-scholar-card.png" width="720">
+</p>
 
 RBAi Scholar is a remote MCP server and a REST API for semantic search over more than 24 million biomedical journal
 abstracts, more than 20 million of them in PubMed. MCP, the Model Context Protocol, is the standard way AI apps connect
 to outside tools, so you can ask in plain language from ChatGPT, Claude, Cursor or VS Code, or call the API from your
 own code. You get back real papers, each with its DOI, authors, journal, year, citation count and abstract.
 
-[Get a free key](https://thedreamlabinnovations.com/rbai-scholar#quickstart) ·
-[Website](https://thedreamlabinnovations.com/rbai-scholar) ·
-[Setup for every app](docs/mcp.md) · [REST API](docs/api.md) · [How we tested it](benchmark/README.md) · [Try it on Hugging Face](https://huggingface.co/spaces/thdi/rbai-scholar)
+## What an answer looks like
 
-[![Featured on Toolome](https://toolome.bio/badge/featured.svg)](https://toolome.bio/tools/rbai-scholar/?ref=badge)
+On 31 December 2026 we sent one question to the REST API, without a key: *how do chaperones prevent protein
+aggregation*. RBAi Scholar searched 24,610,186 abstracts and put these three papers first:
+
+| | Paper | Journal and year | Citations |
+|---|---|---|---|
+| 1 | [Chaperone-like food components: from basic concepts to food applications](https://doi.org/10.1039/c7fo01902e) | Food & Function, 2018 | 21 |
+| 2 | [Protein Folding Assisted by Chaperones](https://doi.org/10.2174/0929866053587165) | Protein and Peptide Letters, 2005 | 188 |
+| 3 | [Aha1 Can Act as an Autonomous Chaperone to Prevent Aggregation of Stressed Proteins](https://doi.org/10.1074/jbc.m114.590141) | Journal of Biological Chemistry, 2014 | 34 |
+
+Each paper also came with its authors, PubMed ID, open-access status and abstract. RBAi Scholar keeps adding papers,
+so the same question can bring back a slightly different list later. The command that sends this search is under
+[For programmers](#for-programmers-the-rest-api).
+
+<details>
+<summary>The first lines of that answer, as the API sent them</summary>
+
+```jsonc
+{
+  "query": "how do chaperones prevent protein aggregation",
+  "mode": "semantic",
+  "topK": 3,
+  "count": 3,
+  "results": [
+    {
+      "doi": "10.1039/c7fo01902e",
+      "title": "Chaperone-like food components: from basic concepts to food applications",
+      "authors": "Ali Akbari, Fatemeh Bamdad, Jianping Wu",
+      "year": "2018",
+      "journal": "Food & Function",
+      "citations": 21,
+      "isOpenAccess": false,
+      // ...more fields, among them its PubMed ID, scores and abstract, then the other two papers
+```
+
+</details>
 
 ## Why use it
 
@@ -191,6 +257,7 @@ mcp/            those app configurations as files
 examples/       Python and Node.js search examples
 skills/         an Agent Skill (SKILL.md) that teaches an AI agent when and how to search RBAi Scholar
 benchmark/      the evaluation: questions, every system's results, the grades, and the scorer
+assets/         the logo, the link-preview card and the social preview image
 server.json     the MCP Registry entry
 plugin.json, mcp.json   the Agent Plugins package that plugin directories such as cursor.directory read
 ```
@@ -204,6 +271,19 @@ If you use RBAi Scholar or its benchmark in your work, please cite the preprint 
 
 > Chaudhary H, Chowhan RK (2026). RBAi Scholar: Semantic and hybrid biomedical literature search for researchers
 > and AI assistants. *bioRxiv*. <https://doi.org/10.64898/2026.11.26.769466>
+
+The same reference in BibTeX, for LaTeX and reference managers:
+
+```bibtex
+@article{chaudhary2026rbaischolar,
+  title   = {RBAi Scholar: Semantic and hybrid biomedical literature search for researchers and AI assistants},
+  author  = {Chaudhary, Hariom and Chowhan, Rimpy Kaur},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.11.26.769466},
+  url     = {https://doi.org/10.64898/2026.11.26.769466}
+}
+```
 
 [CITATION.cff](CITATION.cff) holds the same reference, and GitHub's "Cite this repository" button gives it in ready
 formats.

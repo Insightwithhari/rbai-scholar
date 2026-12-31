@@ -9,6 +9,9 @@ This repository holds two kinds of material under two licences.
   https://creativecommons.org/licenses/by/4.0/: `benchmark/data/`, `benchmark/results/`, `benchmark/figures/`,
   the Markdown documents, `CITATION.cff` and `.zenodo.json`. When you use them, credit them as given in
   [CITATION.cff](CITATION.cff).
+- **The images in `assets/`** (the RBAi Scholar logo, its link-preview card and the repository's social preview)
+  are The Dream Lab Innovations' brand images. Neither licence covers them, so please ask before you use them
+  anywhere else.
 
 CC BY 4.0 covers what The Dream Lab Innovations made: the questions and queries, the relevance grades and the
 judge's reasons, the recorded rankings and the analyses. The bibliographic details in the data files (titles, DOIs,

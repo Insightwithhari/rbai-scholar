@@ -4,6 +4,11 @@ What changed in RBAi Scholar and in this repository, newest first. All dates are
 
 ## 31 December
 
+- The README opens with the RBAi Scholar logo and a row of badges, each linking to its proof: the preprint, the MCP
+  Registry entry, bio.tools, Toolome, the Hugging Face Space and dataset, and the two licences. Below them are the
+  link-preview card and the first papers of a real answer, from one search on the live service. The images are in
+  `assets/`, and [LICENSE-DATA.md](LICENSE-DATA.md) says that neither licence covers them. The citation also comes
+  in BibTeX.
 - The documentation now matches the live service. A search by meaning reads a query of up to 8,000 bytes
   (8,000 characters of plain English) whole, and keyword search reads every word. `topK` goes up to 400 for
   searches by meaning and similar papers, 200 for keyword search and 100 for a paper's references and citing papers.
