@@ -11,6 +11,8 @@ own code. You get back real papers, each with its DOI, authors, journal, year, c
 [Website](https://thedreamlabinnovations.com/rbai-scholar) ·
 [Setup for every app](docs/mcp.md) · [REST API](docs/api.md) · [How we tested it](benchmark/README.md)
 
+[![Featured on Toolome](https://toolome.bio/badge/featured.svg)](https://toolome.bio/tools/rbai-scholar/?ref=badge)
+
 ## Why use it
 
 - **Your words don't have to match the paper's.** Ask *"which protein stops neurons dying after a stroke"*
