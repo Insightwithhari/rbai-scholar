@@ -243,6 +243,17 @@ No single mode serves every need, so each was tested on the need it serves:
 - **Expert labels.** On RELISH, ordering candidates labelled by scientists, RBAi Scholar's ranking scored above
   MedCPT's article encoder (nDCG@10 0.843 against 0.796).
 
+<p align="center">
+  <a href="benchmark/figures/fig5-comparators.svg"><img alt="Three charts. a: the share of questions whose paper was in the top 10. For 500 questions, 0.650 for RBAi Scholar and 0.186 for LitSense 2.0. For 328 questions with one required term, 0.939 for RBAi Scholar's hybrid mode and 0.421 for LitSense 2.0 given the term. b: nDCG@10 on RELISH, 0.843 for RBAi Scholar and 0.796 for MedCPT's article encoder. c: MRR@50 when MedCPT re-ranks RBAi Scholar's own candidates, where MedCPT's cross-encoder scores higher on all three question sets." src="https://raw.githubusercontent.com/Insightwithhari/rbai-scholar/main/benchmark/figures/fig5-comparators.svg" width="880"></a>
+</p>
+
+The chart is [benchmark/figures/fig5-comparators.svg](benchmark/figures/fig5-comparators.svg). Panel a shows how
+often the paper a question came from was in the top 10, for RBAi Scholar and for LitSense 2.0 given the same input.
+Panel b shows the RELISH scores. In panel c, MedCPT's cross-encoder re-ranked RBAi Scholar's own candidates and
+scored higher than RBAi Scholar's ranking on all three question sets. The values it plots, with their 95% intervals,
+are in [benchmark/results/figures/](benchmark/results/figures/): `litsense-500.json`, `litsense-hybrid-332.json`,
+`relish.json` and `medcpt.json`.
+
 Retrieval depth, the comparisons with MedCPT, the three index implementations and the statistics:
 [benchmark/README.md](benchmark/README.md). To recompute everything: `node benchmark/score.mjs`
 (Node.js 18 or newer, nothing to install).
@@ -276,7 +287,8 @@ server.json     the MCP Registry entry
 plugin.json, mcp.json   the Agent Plugins package that plugin directories such as cursor.directory read
 ```
 
-The search service's own code is not published. The benchmark contains no abstract text, because abstracts
+The search service's own code is not published. Its embeddings and its search index are not published either.
+The benchmark contains no abstract text, because abstracts
 belong to their publishers and authors; it has DOIs, PubMed IDs, titles, years and journals instead.
 
 ## Cite and licence
