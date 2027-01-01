@@ -113,6 +113,10 @@ ChatGPT and Claude don't need a key: they sign you in with the same email code (
 https://scholar.thedreamlabinnovations.com/v1/mcp
 ```
 
+Most people only need this address. ChatGPT, Claude, Cursor and VS Code all connect to it directly, as the steps
+below show. The local connector, [Insightwithhari/rbai-scholar-mcp](https://github.com/Insightwithhari/rbai-scholar-mcp),
+is only for apps that can start an MCP server on your own computer but can't connect to one by its address.
+
 - **Claude:** Customize → Connectors → Add → Add custom connector. Paste the address, choose
   **Sign in when needed**, click Add, then **Connect**. The Free plan allows one custom connector.
 - **ChatGPT** (where your plan allows custom MCP servers): Plugins → + → Add custom MCP server. Paste the
@@ -144,6 +148,15 @@ claude mcp add --transport http rbai-scholar https://scholar.thedreamlabinnovati
   }
 }
 ```
+
+**VS Code or Cursor in one click.** Each button adds the hosted server with the entry above. That entry holds
+`rbai_sk_your_key_here` in place of a key, so after you add the server, replace it with your own key in the app's
+MCP configuration.
+
+<p>
+  <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522rbai-scholar%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fscholar.thedreamlabinnovations.com%252Fv1%252Fmcp%2522%252C%2522headers%2522%253A%257B%2522x-api-key%2522%253A%2522rbai_sk_your_key_here%2522%257D%257D"><img alt="Add RBAi Scholar to VS Code" src="https://img.shields.io/badge/VS_Code-Add_RBAi_Scholar-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="28"></a>
+  <a href="https://cursor.com/en/install-mcp?name=rbai-scholar&config=eyJ1cmwiOiJodHRwczovL3NjaG9sYXIudGhlZHJlYW1sYWJpbm5vdmF0aW9ucy5jb20vdjEvbWNwIiwiaGVhZGVycyI6eyJ4LWFwaS1rZXkiOiJyYmFpX3NrX3lvdXJfa2V5X2hlcmUifX0%3D"><img alt="Add RBAi Scholar to Cursor" src="https://cursor.com/deeplink/mcp-install-dark.svg" height="28"></a>
+</p>
 
 VS Code, Claude Desktop's configuration file and other apps: [docs/mcp.md](docs/mcp.md).
 
