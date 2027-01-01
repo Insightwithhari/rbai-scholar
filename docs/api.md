@@ -25,7 +25,7 @@ Daily allowances count searches only and reset at 00:00 UTC (5:30 am IST). A sea
 `POST /search`, `POST /papers`, `POST /similar`, `POST /references` or `POST /citing`, or one call of any of the six
 MCP tools: a `/papers` request of up to 50 identifiers is one search, a later page (`offset`) is a search, and `format`
 costs nothing extra. MCP searches with the same key share the allowance. Connecting an MCP client and listing its tools
-never count, and neither does a request refused before it searched: a `400` (a malformed request, or an `offset` past
+need a key or a sign-in, but they never count. Neither does a request refused before it searched: a `400` (a malformed request, or an `offset` past
 the end), a `404` (a paper that is not in the collection) or a `422` (a `/similar` paper without a stored embedding, or
 a `/references` or `/citing` paper whose list is not available). When the allowance is used up, these routes answer
 `429` with `code` `quota_exceeded` and a `Retry-After` header: the seconds until 00:00 UTC. `/papers`, `/similar`,

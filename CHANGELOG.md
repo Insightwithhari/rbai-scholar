@@ -1,6 +1,12 @@
 # Changes
 
-What changed in RBAi Scholar and in this repository, newest first. All dates are in 2026.
+What changed in RBAi Scholar and in this repository, newest first. Dates without a year are in 2026.
+
+## 1 January 2027
+
+- The README's Free and Pro section and [docs/api.md](docs/api.md) now say that connecting an app and listing its
+  tools need a key or a sign-in. They still never use the allowance. Without either, the MCP endpoint answers
+  HTTP 401, as [docs/mcp.md](docs/mcp.md) says.
 
 ## 31 December
 
